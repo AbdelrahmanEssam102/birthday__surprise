@@ -67,7 +67,7 @@ window.addEventListener('resize', () => {
 // ⏰ العداد التنازلي
 // ==========================================
 function updateCountdown() {
-    const targetDate = new Date("DEC 29, 2026 00:00:00").getTime();
+    const targetDate = new Date("DEC 20, 2026 00:00:00").getTime();
     const now = Date.now();
     const diff = targetDate - now;
 
