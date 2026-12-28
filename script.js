@@ -67,7 +67,7 @@ window.addEventListener('resize', () => {
 // ⏰ العداد التنازلي
 // ==========================================
 function updateCountdown() {
-    const targetDate = new Date("Jun 24, 2026 00:00:00").getTime();
+    const targetDate = new Date("DEC 29, 2026 00:00:00").getTime();
     const now = Date.now();
     const diff = targetDate - now;
 
@@ -194,12 +194,12 @@ slider.addEventListener('input', function() {
 const starMessages = [
     "أول نجمة: ضحكتك بتصلّح أي يوم تقيل ✨",
     "تاني نجمة: بحب إنك فاكرة تفاصيلي الصغيرة 💛",
-    "تالت نجمة: حتى سكوتنا سوا مريح 🌟",
+    "تالت نجمة: فخور جدا بيكي   🌟",
     "رابع نجمة: إنتِ أول حد ييجي في بالي أتكلم معاه",
     "خامس نجمة: معاكي بحس بطمأنينة مختلفة 🤍",
-    "سادس نجمة: خناقاتنا بتخلص وودنا بيفضل",
+    "سادس نجمة: خناقاتنا هاديه  🤍 ",
     "سابع نجمة: لسه بفرح لما اسمك يظهر",
-    "تامن نجمة: نفسي نعمل ذكريات أحلى وأكتر",
+    "تامن نجمة: سنه هنعمل فيها ذكريات حلوه ",
     "تاسع نجمة: لو الزمن رجع هختارك تاني",
     "عاشر نجمة: كل سنة وإحنا سوا يا أغلى الناس ❤️"
 ];
@@ -289,10 +289,10 @@ function celebrateStars(choiceText) {
 // ==========================================
 const quizQuestions = [
     { q: "هل أول مرة اتقابلنا فيها كانت في فصل الشتاء? ❄️", correct: true, success: { text: "صح! برافو عليكي 🧥", img: "image/true.jpg" }, fail: { text: "لأ غلط! إحنا اتقابلنا في بداية الشتاء 🥶", img: "image/false.jpg" } },
-    { q: "طولي تحت 190 سم 🤔؟؟؟", correct: true, success: { text: "بالظبط صح! مفيش بني آدم أطول من كده 😂", img: "image/true.jpg" }, fail: { text: "أكيد غلط 🍔", img: "image/false.jpg" } },
-    { q: "هل حماقي هو المغني المفضل اللي بنسمعه دايماً في خروجاتنا؟ 🎤", correct: false, success: { text: "شطورة! الإجابة غلط، لأننا بنحب عمرو دياب 🎵", img: "image/true.jpg" }, fail: { text: "لأ غلط.. 😉", img: "image/false.jpg" } },
+    { q: "   تفكري نعرف بعض بقالنا 9 سنين  🤔؟؟؟", correct: true, success: { text: "بالظبط صح! نعرف بعض في يناير 2019. 😂", img: "image/true.jpg" }, fail: { text: "أكيد غلط 🍔", img: "image/false.jpg" } },
+    { q: "هل حماقي هو المغني المفضل اللي بنسمعه دايماً في خروجاتنا؟ 🎤", correct: false, success: { text: "شطورة! الإجابة غلط، لأننا بنحب شهاب  🎵", img: "image/true.jpg" }, fail: { text: "لأ غلط.. 😉", img: "image/false.jpg" } },
     { q: "أنا اللي مصمم الموقع 💡؟؟؟", correct: true, success: { text: "أكيد صح! أنا السوفت وير", img: "image/true.jpg" }, fail: { text: "عيب عليكي بقى متصغرناش.. لأ طبعاً", img: "image/false.jpg" } },
-    { q: "تفتكري أعرف عنك حاجات كتير؟؟؟", correct: true, success: { text: "أكيد.. أعرف حاجات كتير", img: "image/true.jpg" }, fail: { text: "لأ.. عارفك كويس", img: "image/false.jpg" } }
+    { q: "تفتكري بحبك؟؟؟", correct: true, success: { text: "أكيد.. طبعا اكتر مما تتخيلي  كتير", img: "image/true.jpg" }, fail: { text: "لأ.. اخص عليكي", img: "image/false.jpg" } }
 ];
 
 let currentQuestionIndex = 0;
@@ -306,7 +306,7 @@ function loadQuestion() {
         document.getElementById("quiz-box").style.display = "none";
         document.getElementById("quiz-feedback").classList.remove("feedback-hidden");
         document.getElementById("feedback-img").src = "image/Q kiss.jpg";
-        document.getElementById("feedback-text").innerHTML = "🥳 مبروك خلصتي.. هل عرفتيني ❤️";
+        document.getElementById("feedback-text").innerHTML = "🥳 مبروك خلصتي..   ❤️";
         document.getElementById("next-btn").style.display = "none";
     }
 }
@@ -330,14 +330,14 @@ loadQuestion();
 // 📝 الأسئلة المقالية و Google Sheets
 // ==========================================
 const essayQuestions = [
-    "هل كنتي خايفة تفتحيها ليكون حد عاوز يهكر تليفونك 😂؟؟؟",
+    "اعترفي ان الهدايا بتاعتي غير 😂؟؟؟",
     "اخترتي نسبة حبك ليا كام 🌚؟؟؟",
-    "إيه رأيك في الهدية 😁❤️؟؟؟",
+    "إيه الحاجه اللي هتغيريها فيا لو عندك القدره في ده 😁❤️؟؟؟",
     "لو جه واحد غريب وأعطاكِ صندوق وقالك فيه أسرار وفضايح كل اللي حواليكِ هل تفتحيه 😲 أو فاكس 😶؟؟؟",
     "لو نسختك الصغيرة شافتك دلوقتي هتكون فخورة بيكِ 👀؟؟؟",
     "إيه أكتر حاجة ممكن تفرحك 🧐؟؟؟",
     "إنتي معاكي مصباح علاء الدين وليكِ 3 أمنيات إيه هما الـ 3 أمنيات اللي هتطلبيهم 🌟؟؟؟",
-    "مين أول شخص جه في دماغك حسيتي إنه هو اللي ورا الهدية ديه 🙋‍♂️🙋🙋‍♀️؟؟؟",
+    "اي اهدافك في السنه الجديده 🙋‍♂️🙋🙋‍♀️؟؟؟",
     "إيه أكتر موقف حصلك وخلاكي تضحكي من قلبك 🤣؟؟؟",
     "لو رجعتي بالزمن إيه أكتر حاجة هتكوني نفسك تغيريها 🫠؟؟؟"
 ];

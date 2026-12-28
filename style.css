@@ -119,27 +119,47 @@ section {
 .time-box span { display: block; font-size: 1.6rem; font-weight: bold; color: var(--pink-neon); }
 .time-box small { color: #bbb; font-size: 0.8rem; }
 
-/* الظرف والرسالة */
+/* الظرف والرسالة (مخفية تماماً قبل الفتح) */
 .envelope-wrapper {
     position: relative;
     width: 280px;
     height: 180px;
+    margin-top: 90px;
+    perspective: 900px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
     background: #ff7494;
     border-radius: 0 0 15px 15px;
     cursor: pointer;
     box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-    margin-top: 60px;
+    overflow: visible;
 }
 
 .envelope::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    border-right: 140px solid transparent;
-    border-left: 140px solid transparent;
-    border-top: 90px solid #ff537b;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 50%, #ff5c82 50%),
+                linear-gradient(225deg, transparent 50%, #ff5c82 50%);
+    border-radius: 0 0 15px 15px;
     z-index: 3;
+    pointer-events: none;
+}
+
+.envelope .pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: #ff416c;
+    border-radius: 0 0 15px 15px;
+    z-index: 4;
+    pointer-events: none;
 }
 
 .envelope .flap {
@@ -148,41 +168,53 @@ section {
     left: 0;
     border-left: 140px solid transparent;
     border-right: 140px solid transparent;
-    border-top: 100px solid #ff3362;
-    transform-origin: top;
-    transition: transform 0.5s ease, z-index 0.2s;
+    border-top: 102px solid #ff3362;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 0.55s ease, z-index 0.2s ease 0.25s;
     z-index: 5;
     border-radius: 10px 10px 0 0;
-}
-
-.envelope .pocket {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100px;
-    background: #ff416c;
-    border-radius: 0 0 15px 15px;
-    z-index: 4;
+    pointer-events: none;
 }
 
 .envelope .letter {
     position: absolute;
-    bottom: 5px;
+    bottom: 8px;
     left: 15px;
     width: 250px;
-    min-height: 160px;
+    min-height: 150px;
+    max-height: 150px;
     background: #ff8ad8;
     border-radius: 10px;
     padding: 15px;
     text-align: center;
-    transition: transform 0.6s ease;
+    opacity: 0;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+                opacity 0.35s ease 0.25s,
+                clip-path 0.65s ease 0.25s,
+                max-height 0.65s ease 0.25s;
     z-index: 2;
     box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
 }
 
-.envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
-.envelope.open .letter { transform: translateY(-120px) scale(1.06); z-index: 6; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    opacity: 1;
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    max-height: 360px;
+    transform: translateY(-135px) scale(1.06);
+    z-index: 6;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.45);
+}
 
 .hint-click-env { margin-top: 35px; color: #fff; font-size: 1.1rem; animation: hintPulse 1.5s infinite; }
 
